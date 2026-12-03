@@ -111,3 +111,208 @@
 2025-01-21 21:42 - DEBUG - RECEIVE:172.24.132.148:7788 - [CommandJumpNextStory]
 2025-01-21 21:42 - DEBUG - HandleInput:CommandJumpNextStory
 2025-01-21 21:42 - DEBUG - handleAction:CommandJumpNextStory
+2026-12-02 19:44 - INFO - System START
+2026-12-02 19:45 - INFO - System START
+2026-12-02 19:45 - DEBUG - RECEIVE:10.100.204.25:7788 - [CommandJumpToTop]
+2026-12-02 19:45 - INFO - [PASSTHRU] SOCKET INBOUND: 10.100.204.25:49726 on 10.100.204.25:7788 payload='CommandJumpToTop'
+2026-12-02 19:45 - DEBUG - HandleInput:CommandJumpToTop
+2026-12-02 19:45 - INFO - [PASSTHRU] HANDLEINPUT: command 'CommandJumpToTop' -> passthru
+2026-12-02 19:45 - DEBUG - handleAction:CommandJumpToTop
+2026-12-02 19:45 - ERROR - Error in ValidateToken. Trouble Connecting to: https://10.100.203.15:443. Is the Automation Service Running on the Prompter?
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='10.100.203.15', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='10.100.203.15', port=443): Max retries exceeded with url: /Token (Caused by NewConnectionError("HTTPSConnection(host='10.100.203.15', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\prompt.py", line 352, in handleAction
+    validateToken()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\prompt.py", line 271, in validateToken
+    token = oauth.fetch_token(token_url=token_url,
+            username=username, password=password, verify=False, client_id=client_id)
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests_oauthlib\oauth2_session.py", line 381, in fetch_token
+    r = self.request(
+        method=method,
+    ...<7 lines>...
+        **request_kwargs
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests_oauthlib\oauth2_session.py", line 566, in request
+    return super(OAuth2Session, self).request(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        method, url, headers=headers, data=data, files=files, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='10.100.203.15', port=443): Max retries exceeded with url: /Token (Caused by NewConnectionError("HTTPSConnection(host='10.100.203.15', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-02 19:46 - DEBUG - RECEIVE:10.100.204.25:7788 - [CommandJumpNextStory]
+2026-12-02 19:46 - INFO - [PASSTHRU] SOCKET INBOUND: 172.24.132.148:53423 on 10.100.204.25:7788 payload='CommandJumpNextStory'
+2026-12-02 19:46 - DEBUG - HandleInput:CommandJumpNextStory
+2026-12-02 19:46 - INFO - [PASSTHRU] HANDLEINPUT: command 'CommandJumpNextStory' -> passthru
+2026-12-02 19:46 - DEBUG - handleAction:CommandJumpNextStory
+2026-12-02 19:46 - ERROR - Error in ValidateToken. Trouble Connecting to: https://10.100.203.15:443. Is the Automation Service Running on the Prompter?
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPSConnection(host='10.100.203.15', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='10.100.203.15', port=443): Max retries exceeded with url: /Token (Caused by NewConnectionError("HTTPSConnection(host='10.100.203.15', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\prompt.py", line 352, in handleAction
+    validateToken()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\prompt.py", line 271, in validateToken
+    token = oauth.fetch_token(token_url=token_url,
+            username=username, password=password, verify=False, client_id=client_id)
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests_oauthlib\oauth2_session.py", line 381, in fetch_token
+    r = self.request(
+        method=method,
+    ...<7 lines>...
+        **request_kwargs
+    )
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests_oauthlib\oauth2_session.py", line 566, in request
+    return super(OAuth2Session, self).request(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        method, url, headers=headers, data=data, files=files, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\stonk013\GitHub\KGO_Projects\API Scripts\.venv\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='10.100.203.15', port=443): Max retries exceeded with url: /Token (Caused by NewConnectionError("HTTPSConnection(host='10.100.203.15', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+2026-12-02 19:48 - INFO - System START
+2026-12-02 19:48 - DEBUG - RECEIVE:10.100.204.25:7788 - [CommandJumpToTop]
+2026-12-02 19:48 - INFO - [PASSTHRU] SOCKET INBOUND: 10.100.204.25:49752 on 10.100.204.25:7788 payload='CommandJumpToTop'
+2026-12-02 19:48 - DEBUG - HandleInput:CommandJumpToTop
+2026-12-02 19:48 - INFO - [PASSTHRU] HANDLEINPUT: command 'CommandJumpToTop' -> passthru
+2026-12-02 19:48 - DEBUG - handleAction:CommandJumpToTop
+2026-12-02 19:48 - INFO - [PASSTHRU] ROSS-TALK RECEIVED: 'CommandJumpToTop'
+2026-12-02 19:48 - INFO - [PASSTHRU] COMMAND PARSED: CommandJumpToTop
+2026-12-02 19:48 - INFO - [PASSTHRU] API REQUEST: POST https://10.100.203.15:443/api/v1/commands body={"name": "CommandJumpToTop"}
+2026-12-02 19:48 - INFO - [PASSTHRU] API REQUEST HEADERS: {"Content-Type": "application/json; charset=utf-8", "Authorization": "Bearer <redacted, 414 chars>"}
+2026-12-02 19:48 - INFO - [PASSTHRU] API RESPONSE STATUS: 200 OK
+2026-12-02 19:48 - INFO - [PASSTHRU] API RESPONSE URL: https://10.100.203.15:443/api/v1/commands
+2026-12-02 19:48 - INFO - [PASSTHRU] API RESPONSE HEADERS: {"Content-Type": "application/json; charset=utf-8", "Date": "Thu, 03 Dec 2026 03:48:10 GMT", "Server": "Kestrel", "Transfer-Encoding": "chunked"}
+2026-12-02 19:48 - INFO - [PASSTHRU] API RESPONSE BODY: {"code":0,"message":"success"}
+2026-12-02 19:48 - INFO - [PASSTHRU] API RESPONSE PARSED: code=0 message='success'
+2026-12-02 19:48 - INFO - [PASSTHRU] RESULT: WinPlus reports success (HTTP 200, code 0).
+2026-12-02 19:48 - INFO - [PASSTHRU] ROSS-TALK REPLY: none sent to client (response relay to socket is disabled)

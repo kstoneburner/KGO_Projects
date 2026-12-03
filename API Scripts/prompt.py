@@ -25,12 +25,12 @@ requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
 #//***************************************************************
 
-import time,sys, threading, socket, binascii, os, win32gui
+import time,sys, threading, socket, binascii, os
 
 
 # Authentication in Requests with HTTPBasicAuth
 
-import json,os,keyboard
+import json,os
 
 from pprint import pprint
 
@@ -46,7 +46,6 @@ logger = None #//*** defining for Global Scope
 #RotatingFileHandler(filename, maxBytes=10*1024*1024, backupCount=5)
 g = {
     "actions" : [], #//**** Used as an action queue. Actions are queued and triggered in order. The idea is to wait until an action is finished before starting the next.
-    "quit" : False,
     "api_root" : "/api/v1/",
     "token" : None,
     'token_expires_at' : None,
@@ -121,62 +120,43 @@ actions_rostalk_post = {
     
 }
 
-def docommand():
-    print("docommand")
-    username = g['username']
-    password = g['password']
-    client_id = "KGO_PROMPT_AUTOMATION"
-    client_secret = "1234"
 
-    url = "https://172.24.124.148:443"
-    url = f"https://{g['prompt_ip']}:{g['prompt_port']}"
-
-    
-    token_url = f'{url}/Token'
-    api_url = url+g['api_root']
-
-    headers = { 
-        "Character encoding" : "UTF-8",
-        "Data format" : "JSON"
-    }
+def _headers_for_log(headers):
+    logged = dict(headers)
+    auth = logged.get("Authorization")
+    if auth and isinstance(auth, str) and auth.startswith("Bearer "):
+        logged["Authorization"] = f"Bearer <redacted, {len(auth) - 7} chars>"
+    return logged
 
 
-    oauth = OAuth2Session(client=LegacyApplicationClient(client_id=client_id))
-
-    token = oauth.fetch_token(token_url=token_url,
-            username=username, password=password, verify=False, client_id=client_id)
-
-    #print("Token:")
-    #print(token['access_token'])
-    
-    headers['Authorization'] = token['access_token']
-    headers = {'Authorization': 'Bearer ' + token['access_token']}
-    print(headers)
-
-    #response = oauth.get("https://172.24.124.148:443/api/v1/prompt")
-    print("=============")
-
-    response = requests.get(api_url+"prompt", headers=headers, verify = False)
-    print(response.json())
-
-    response = requests.get(api_url+"commands", headers=headers, verify=False)
-    
-    commands = response.json()['commands']
-
-    for obj in commands:
-        if obj['requires_parameter'] == True:
-            print(obj['name'])
+def _print_passthru(tag, message):
+    line = f"[PASSTHRU] {tag}: {message}"
+    print(line)
+    if logger:
+        logger.info(line)
 
 
-    #parameters = {
-    #    "name" : "CommandMoveToPreviousRunorder"
-    #}
+def _passthru_command_name(rostalk_message):
+    """WinPlus POST /api/v1/commands expects the command in JSON 'name' (REST API §11.2)."""
+    return rostalk_message.strip().split(" ")[0]
 
-    #response = requests.post("https://172.24.124.148:443/api/v1/commands", headers=headers, verify=False, json = parameters)
-    #pprint((response.json()))
 
-    #response = requests.get(api_url+"ro/c3fd6433-c979-4fca-a4bc-707a0fde1d87", headers=headers, verify=False)
-    #pprint((response.json()))
+def _print_get_commands(tag, message):
+    line = f"[GET_ALL_COMMANDS] {tag}: {message}"
+    print(line)
+    if logger:
+        logger.info(line)
+
+
+def _command_requires_parameter(cmd_obj):
+    """WinPlus may return requires_parameter as bool or string (REST API examples use strings)."""
+    val = cmd_obj.get("requires_parameter")
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, str):
+        return val.strip().lower() in ("true", "1", "yes")
+    return bool(val)
+
 
 def start_listener(input_host, input_port):   
     soc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -205,6 +185,13 @@ def start_listener(input_host, input_port):
             print(f"Received + Queued: {data}")
 
             logger.debug(f"RECEIVE:{HOST}:{PORT} - [{data}]")
+
+            rostalk_cmd = data.strip().split(" ")[0]
+            if rostalk_cmd in actions_rosstalk_no_parameters:
+                _print_passthru(
+                    "SOCKET INBOUND",
+                    f"{addr[0]}:{addr[1]} on {HOST}:{PORT} payload={data!r}",
+                )
 
             #//*** Queue the action as a tuple, storing data and connection
             g["actions"].append((data,conn))
@@ -246,7 +233,7 @@ def handleInput(input_data):
     #//**** Process and Validate incomming Data
     if input_data in actions_rosstalk_no_parameters:
 
-        #print("This is a passthru action")
+        _print_passthru("HANDLEINPUT", f"command {input_data!r} -> passthru")
         return "passthru"
 
     elif "LOAD_PCR_RUNDOWN" in input_data:
@@ -387,30 +374,68 @@ def handleAction(action,input_data,conn):
 
     elif action == "passthru":
 
-        print ("Sending Passthru: " + input_data)
+        command_name = _passthru_command_name(input_data)
+        post_url = f"{api_url}commands"
+        parameters = {"name": command_name}
 
-
-        #//*** Send Request passing through input_data
-
-        #//*** Build POST Parameter using PassThru Value
-        parameters = { "name" : input_data }
+        _print_passthru("ROSS-TALK RECEIVED", repr(input_data))
+        if command_name != input_data.strip():
+            _print_passthru(
+                "COMMAND PARSED",
+                f"using first token {command_name!r} (full message was {input_data!r})",
+            )
+        else:
+            _print_passthru("COMMAND PARSED", command_name)
+        _print_passthru(
+            "API REQUEST",
+            f"POST {post_url} body={json.dumps(parameters, ensure_ascii=False)}",
+        )
+        _print_passthru("API REQUEST HEADERS", json.dumps(_headers_for_log(headers)))
 
         try:
-            response = requests.post(f"{api_url}/commands", headers=headers, verify=False, json = parameters)
-
+            response = requests.post(
+                post_url, headers=headers, verify=False, json=parameters, timeout=30
+            )
         except Exception as Argument:
             logger.exception(f"Trouble Connecting to: {url}.")
+            _print_passthru("API ERROR", f"{type(Argument).__name__}: {Argument}")
             print(f"Trouble Connecting to: {url}")
             print("QUITTING ACTION")
+            conn.close()
             return
 
-        
+        _print_passthru("API RESPONSE STATUS", f"{response.status_code} {response.reason}")
+        _print_passthru("API RESPONSE URL", response.url)
+        _print_passthru("API RESPONSE HEADERS", json.dumps(dict(response.headers)))
+        _print_passthru("API RESPONSE BODY", response.text)
 
-        #//*** Returning Response Values, Currently Not Working
-        print(str(response.text))
-        print(response.url)
-        #conn.sendall(response.text.encode("UTF-8"))
+        try:
+            body = response.json()
+            api_code = body.get("code")
+            api_message = body.get("message")
+            _print_passthru(
+                "API RESPONSE PARSED",
+                f"code={api_code!r} message={api_message!r}",
+            )
+            if response.status_code == 200 and api_code == 0:
+                _print_passthru("RESULT", "WinPlus reports success (HTTP 200, code 0).")
+            elif response.status_code == 200:
+                _print_passthru(
+                    "RESULT",
+                    "HTTP 200 but WinPlus code != 0 — command may not have run.",
+                )
+            else:
+                _print_passthru(
+                    "RESULT",
+                    "HTTP error — command likely not accepted.",
+                )
+        except (ValueError, json.JSONDecodeError):
+            _print_passthru("API RESPONSE PARSED", "body is not JSON")
 
+        _print_passthru(
+            "ROSS-TALK REPLY",
+            "none sent to client (response relay to socket is disabled)",
+        )
         conn.close()
     elif action == "LOAD_PCR_RUNDOWN":
 
@@ -926,44 +951,90 @@ def handleAction(action,input_data,conn):
         #//***********************
     elif action == "GET_ALL_COMMANDS":
 
-        display_type = 'ALL'
-
-        args = input_data.split(" ")
+        display_type = "ALL"
+        args = input_data.split()
 
         if len(args) > 1:
-            if args[1] == 'TRUE':
-                display_type = 'TRUE'
-            elif args[1] == 'FALSE':
-                display_type = 'FALSE'
+            if args[1].upper() == "TRUE":
+                display_type = "TRUE"
+            elif args[1].upper() == "FALSE":
+                display_type = "FALSE"
 
+        get_url = f"{api_url}commands"
+        _print_get_commands("ROSS-TALK RECEIVED", repr(input_data))
+        _print_get_commands("FILTER", f"display_type={display_type!r} (optional 2nd arg: TRUE | FALSE)")
+        _print_get_commands("API REQUEST", f"GET {get_url}")
+        _print_get_commands("API REQUEST HEADERS", json.dumps(_headers_for_log(headers)))
 
+        try:
+            response = requests.get(get_url, headers=headers, verify=False, timeout=30)
+        except Exception as exc:
+            _print_get_commands("API ERROR", f"{type(exc).__name__}: {exc}")
+            logger.exception("GET_ALL_COMMANDS request failed")
+            conn.close()
+            return
 
-        response = requests.get(f"{api_url}/commands", headers=headers, verify=False)
-        
-        vals = json.loads(response.text)['commands']
+        _print_get_commands("API RESPONSE STATUS", f"{response.status_code} {response.reason}")
+        _print_get_commands("API RESPONSE URL", response.url)
+        _print_get_commands("API RESPONSE BODY", response.text)
 
-        if display_type == 'TRUE':
+        try:
+            body = response.json()
+        except (ValueError, json.JSONDecodeError) as exc:
+            _print_get_commands("PARSE ERROR", f"response is not JSON: {exc}")
+            conn.close()
+            return
 
+        _print_get_commands(
+            "API RESPONSE PARSED",
+            f"code={body.get('code')!r} message={body.get('message')!r}",
+        )
+
+        if "commands" not in body:
+            _print_get_commands(
+                "RESULT",
+                f"no 'commands' key in JSON; keys={list(body.keys())!r}",
+            )
+            conn.close()
+            return
+
+        vals = body["commands"]
+        _print_get_commands("COMMAND COUNT", str(len(vals)))
+
+        shown = 0
+        if display_type == "TRUE":
             for obj in vals:
-
-                if obj['requires_parameter']:
-
-                    print(f"{obj['requires_parameter']} : {obj['name']}")
-                
-
-        elif display_type == 'FALSE':
-
+                if _command_requires_parameter(obj):
+                    shown += 1
+                    _print_get_commands(
+                        "COMMAND",
+                        f"requires_parameter={obj.get('requires_parameter')!r} name={obj.get('name')!r}",
+                    )
+        elif display_type == "FALSE":
             for obj in vals:
-
-                if not obj['requires_parameter']:
-
-                    print(f"{obj['requires_parameter']} : {obj['name']}")
-        
+                if not _command_requires_parameter(obj):
+                    shown += 1
+                    _print_get_commands(
+                        "COMMAND",
+                        f"requires_parameter={obj.get('requires_parameter')!r} name={obj.get('name')!r}",
+                    )
         else:
             for obj in vals:
+                shown += 1
+                _print_get_commands(
+                    "COMMAND",
+                    f"requires_parameter={obj.get('requires_parameter')!r} name={obj.get('name')!r}",
+                )
 
-                print(f"{obj['requires_parameter']} : {obj['name']}")
-        
+        _print_get_commands(
+            "RESULT",
+            f"listed {shown} command(s) for filter {display_type!r} (total from API: {len(vals)})",
+        )
+        _print_get_commands(
+            "ROSS-TALK REPLY",
+            "none sent to client (command list is console/log only)",
+        )
+        conn.close()
 
     elif action == "NEXT_STORY":
         print("NEXT_STORY")
@@ -1011,25 +1082,7 @@ def handleAction(action,input_data,conn):
 
 
     #//*** END HandleInput
-    
-def capture_keystroke_threaded():
-    global keystroke
-    lock = threading.Lock()
-    loop = True
-    while not g["quit"]:
-        with lock:
-            time.sleep(.1)
-            keystroke = keyboard.read_key()
-            if keyboard.is_pressed(keystroke):
 
-                if g['active_window_text'] == win32gui.GetWindowText (win32gui.GetForegroundWindow()):
-                    print(keystroke)
-                    if keystroke == "esc":
-                        g["quit"] = True
-                    else:
-                        docommand()
-
-                        
 def load_configfile():
     config = configparser.ConfigParser()
     config.read('config.ini')
@@ -1147,10 +1200,7 @@ if __name__ == '__main__':
 
     load_configfile() 
 
-    #//*** Get the Active Window name. Used to Capture Keystrokes only if window is active
-    g['active_window_text'] = win32gui.GetWindowText (win32gui.GetForegroundWindow())
-
-    #//*** Launching Listener processes as Threads, in order to gracefully close them on a Quit Command (From the keyboard)
+    #//*** Launching Listener processes as Threads
 
     #//*** Get All Local IP Addresses
     hostname = socket.gethostname()
@@ -1162,11 +1212,6 @@ if __name__ == '__main__':
     #for address in addresslist:
     #    print("IP Address:", address)
     #sys.exit()
-
-    #//*** Start keyboard Listener As a Thread
-    keeb = threading.Thread(target = capture_keystroke_threaded)
-    keeb.daemon = True
-    keeb.start()
 
     #//*** Loop through each address and start listener
     for address in addresslist:
@@ -1212,13 +1257,6 @@ if __name__ == '__main__':
                 handleAction(action,data,conn)
             except Exception as Argument:
                 logger.exception(f"Trouble with handleAction:{action} - {data}")
-
-
-        
-
-        if g["quit"]:
-            print("QUITTING")
-            sys.exit()
 
     print("EOL")
 
