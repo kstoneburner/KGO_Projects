@@ -1,0 +1,21 @@
+<capmem>
+<name>
+DB 2x1 - 713</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+Left Box</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Right Box</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+525160
+</version>
+</capmem>

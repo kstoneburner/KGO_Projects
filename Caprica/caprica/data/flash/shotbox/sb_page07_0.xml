@@ -1,0 +1,92 @@
+<shotbox>
+<name>
+PM 2</name>
+<ref>
+<bttn id="0">
+1792
+</bttn>
+<bttn id="1">
+1793
+</bttn>
+<bttn id="2">
+1794
+</bttn>
+<bttn id="3">
+1795
+</bttn>
+<bttn id="4">
+1796
+</bttn>
+<bttn id="5">
+1797
+</bttn>
+<bttn id="6">
+1798
+</bttn>
+<bttn id="7">
+6186
+</bttn>
+<bttn id="10">
+6401
+</bttn>
+<bttn id="11">
+6400
+</bttn>
+<bttn id="12">
+6402
+</bttn>
+<bttn id="13">
+6403
+</bttn>
+<bttn id="14">
+7691
+</bttn>
+<bttn id="16">
+6182
+</bttn>
+<bttn id="17">
+7963
+</bttn>
+<bttn id="18">
+7961
+</bttn>
+<bttn id="19">
+7960
+</bttn>
+<bttn id="20">
+7463
+</bttn>
+<bttn id="21">
+6156
+</bttn>
+<bttn id="22">
+6157
+</bttn>
+<bttn id="23">
+6158
+</bttn>
+<bttn id="24">
+7964
+</bttn>
+<bttn id="25">
+7962
+</bttn>
+<bttn id="26">
+7714
+</bttn>
+<bttn id="27">
+7714
+</bttn>
+</ref>
+<version>
+525160
+</version>
+<mnem_style>
+<colour>
+6
+</colour>
+<reserved>
+8
+</reserved>
+</mnem_style>
+</shotbox>

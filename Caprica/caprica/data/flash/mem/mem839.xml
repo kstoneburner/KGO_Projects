@@ -1,0 +1,25 @@
+<capmem>
+<name>
+4BOX PFULL UL</name>
+<keyInfo>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Full</keybus>
+<keybus id="1">
+Upper Right</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+Lower Left</keybus>
+<keybus id="1">
+Lower Right</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

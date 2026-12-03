@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KGO Director Shifts</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.35;
+    }
+    body {
+      margin: 0;
+      padding: 1rem;
+      background: #fafafa;
+      color: #222;
+    }
+    h1, h2 {
+      margin: 0 0 0.75rem 0;
+    }
+    .legend, .week-block {
+      margin-bottom: 2rem;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .legend-swatch {
+      width: 1rem;
+      height: 1rem;
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: max-content;
+      min-width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      vertical-align: top;
+      padding: 0.5rem;
+      min-width: 9rem;
+      max-width: 14rem;
+    }
+    thead th {
+      background: #efefef;
+      text-align: center;
+      white-space: nowrap;
+    }
+    th.user-name {
+      text-align: left;
+      white-space: nowrap;
+      background: #efefef;
+      min-width: 12rem;
+    }
+    td.shift-cell.empty {
+      background: #fff;
+    }
+    td.shift-cell.multi {
+      padding: 0;
+    }
+    .shift-stack-item {
+      border-bottom: 1px solid #ccc;
+      padding: 0.5rem;
+    }
+    .shift-stack-item:last-child {
+      border-bottom: none;
+    }
+    .shift-name {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .shift-notes {
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+    .shift-times {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      color: #555;
+      white-space: pre-line;
+    }
+    footer {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>KGO Director Shifts</h1>
+  <section class="legend"><h2>Color Legend</h2><div class="legend-items"><span class="legend-item"><span class="legend-swatch" style="background-color: #DEEBF7;"></span>blue</span><span class="legend-item"><span class="legend-swatch" style="background-color: #F2DCDB;"></span>darkPink</span><span class="legend-item"><span class="legend-swatch" style="background-color: #E2DFEA;"></span>purple</span><span class="legend-item"><span class="legend-swatch" style="background-color: #FFF2CC;"></span>yellow</span></div></section>
+  <section class="week-block"><h2>Week of Saturday, Aug 1</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Aug 1</th><th>Sunday, Aug 2</th><th>Monday, Aug 3</th><th>Tuesday, Aug 4</th><th>Wednesday, Aug 5</th><th>Thursday, Aug 6</th><th>Friday, Aug 7</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Aug 4, 10:45 AM
+Tue, Aug 4, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Aug 5, 10:45 AM
+Wed, Aug 5, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Aug 6, 10:45 AM
+Thu, Aug 6, 7:00 PM</div></td><td class="shift-cell" style="background-color: #E2DFEA;"><div class="shift-name">SPECIAL PROJECTS</div>
+<div class="shift-notes">10-7pm</div>
+<div class="shift-times">Fri, Aug 7, 10:45 AM
+Fri, Aug 7, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Aug 8</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Aug 8</th><th>Sunday, Aug 9</th><th>Monday, Aug 10</th><th>Tuesday, Aug 11</th><th>Wednesday, Aug 12</th><th>Thursday, Aug 13</th><th>Friday, Aug 14</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Aug 8, 8:30 AM
+Sat, Aug 8, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Aug 9, 8:30 AM
+Sun, Aug 9, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Aug 10, 10:45 AM
+Mon, Aug 10, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Aug 11, 10:45 AM
+Tue, Aug 11, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Aug 12, 10:45 AM
+Wed, Aug 12, 7:00 PM</div></td><td class="shift-cell" style="background-color: #E2DFEA;"><div class="shift-name">SPECIAL PROJECTS</div>
+<div class="shift-notes">10a-6p</div>
+<div class="shift-times">Thu, Aug 13, 10:45 AM
+Thu, Aug 13, 7:00 PM</div></td><td class="shift-cell" style="background-color: #E2DFEA;"><div class="shift-name">SPECIAL PROJECTS</div>
+<div class="shift-notes">9-5PM</div>
+<div class="shift-notes">SET POSITIONS</div>
+<div class="shift-times">Fri, Aug 14, 10:45 AM
+Fri, Aug 14, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Aug 15</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Aug 15</th><th>Sunday, Aug 16</th><th>Monday, Aug 17</th><th>Tuesday, Aug 18</th><th>Wednesday, Aug 19</th><th>Thursday, Aug 20</th><th>Friday, Aug 21</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Aug 15, 8:30 AM
+Sat, Aug 15, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Aug 16, 8:30 AM
+Sun, Aug 16, 5:30 PM</div></td><td class="shift-cell" style="background-color: #E2DFEA;"><div class="shift-name">SPECIAL PROJECTS</div>
+<div class="shift-notes">10-7pm</div>
+<div class="shift-times">Mon, Aug 17, 10:45 AM
+Mon, Aug 17, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Aug 18, 10:45 AM
+Tue, Aug 18, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Aug 19, 10:45 AM
+Wed, Aug 19, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Aug 20, 10:45 AM
+Thu, Aug 20, 7:00 PM</div></td><td class="shift-cell" style="background-color: #E2DFEA;"><div class="shift-name">SPECIAL PROJECTS</div>
+<div class="shift-notes">10-7pm</div>
+<div class="shift-times">Fri, Aug 21, 10:45 AM
+Fri, Aug 21, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Aug 22</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Aug 22</th><th>Sunday, Aug 23</th><th>Monday, Aug 24</th><th>Tuesday, Aug 25</th><th>Wednesday, Aug 26</th><th>Thursday, Aug 27</th><th>Friday, Aug 28</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Aug 22, 8:30 AM
+Sat, Aug 22, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Aug 23, 8:30 AM
+Sun, Aug 23, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Aug 24, 10:45 AM
+Mon, Aug 24, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Aug 25, 10:45 AM
+Tue, Aug 25, 7:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Wed, Aug 26, 5:45 AM
+Wed, Aug 26, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Thu, Aug 27, 5:45 AM
+Thu, Aug 27, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Fri, Aug 28, 5:45 AM
+Fri, Aug 28, 5:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Aug 29</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Aug 29</th><th>Sunday, Aug 30</th><th>Monday, Aug 31</th><th>Tuesday, Sep 1</th><th>Wednesday, Sep 2</th><th>Thursday, Sep 3</th><th>Friday, Sep 4</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Aug 29, 8:30 AM
+Sat, Aug 29, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Aug 30, 8:30 AM
+Sun, Aug 30, 5:30 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Mon, Aug 31, 5:45 AM
+Mon, Aug 31, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Tue, Sep 1, 5:45 AM
+Tue, Sep 1, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Wed, Sep 2, 5:45 AM
+Wed, Sep 2, 5:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Sep 3, 10:45 AM
+Thu, Sep 3, 7:00 PM</div></td><td class="shift-cell" style="background-color: #E2DFEA;"><div class="shift-name">SPECIAL PROJECTS</div>
+<div class="shift-notes">10-6PM</div>
+<div class="shift-times">Fri, Sep 4, 10:45 AM
+Fri, Sep 4, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Sep 5</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Sep 5</th><th>Sunday, Sep 6</th><th>Monday, Sep 7</th><th>Tuesday, Sep 8</th><th>Wednesday, Sep 9</th><th>Thursday, Sep 10</th><th>Friday, Sep 11</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Sep 5, 8:30 AM
+Sat, Sep 5, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Sep 6, 8:30 AM
+Sun, Sep 6, 5:30 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Mon, Sep 7, 5:45 AM
+Mon, Sep 7, 5:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Sep 8, 10:45 AM
+Tue, Sep 8, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Sep 9, 10:45 AM
+Wed, Sep 9, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Sep 10, 10:45 AM
+Thu, Sep 10, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Sep 11, 10:45 AM
+Fri, Sep 11, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Sep 12</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Sep 12</th><th>Sunday, Sep 13</th><th>Monday, Sep 14</th><th>Tuesday, Sep 15</th><th>Wednesday, Sep 16</th><th>Thursday, Sep 17</th><th>Friday, Sep 18</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Sep 12, 8:30 AM
+Sat, Sep 12, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Sep 13, 8:30 AM
+Sun, Sep 13, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Sep 14, 10:45 AM
+Mon, Sep 14, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Sep 15, 10:45 AM
+Tue, Sep 15, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Sep 16, 10:45 AM
+Wed, Sep 16, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Sep 17, 10:45 AM
+Thu, Sep 17, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Sep 18, 10:45 AM
+Fri, Sep 18, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Sep 19</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Sep 19</th><th>Sunday, Sep 20</th><th>Monday, Sep 21</th><th>Tuesday, Sep 22</th><th>Wednesday, Sep 23</th><th>Thursday, Sep 24</th><th>Friday, Sep 25</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Sep 19, 8:30 AM
+Sat, Sep 19, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Sep 20, 8:30 AM
+Sun, Sep 20, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Sep 21, 10:45 AM
+Mon, Sep 21, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Sep 22, 10:45 AM
+Tue, Sep 22, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Sep 23, 10:45 AM
+Wed, Sep 23, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Sep 24, 10:45 AM
+Thu, Sep 24, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Sep 25, 10:45 AM
+Fri, Sep 25, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Sep 26</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Sep 26</th><th>Sunday, Sep 27</th><th>Monday, Sep 28</th><th>Tuesday, Sep 29</th><th>Wednesday, Sep 30</th><th>Thursday, Oct 1</th><th>Friday, Oct 2</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Sep 26, 8:30 AM
+Sat, Sep 26, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Sep 27, 8:30 AM
+Sun, Sep 27, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Sep 28, 10:45 AM
+Mon, Sep 28, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Sep 29, 10:45 AM
+Tue, Sep 29, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Sep 30, 10:45 AM
+Wed, Sep 30, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Oct 1, 10:45 AM
+Thu, Oct 1, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Oct 2, 10:45 AM
+Fri, Oct 2, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Oct 3</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Oct 3</th><th>Sunday, Oct 4</th><th>Monday, Oct 5</th><th>Tuesday, Oct 6</th><th>Wednesday, Oct 7</th><th>Thursday, Oct 8</th><th>Friday, Oct 9</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Oct 3, 8:30 AM
+Sat, Oct 3, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Oct 4, 8:30 AM
+Sun, Oct 4, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Oct 5, 10:45 AM
+Mon, Oct 5, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Oct 6, 10:45 AM
+Tue, Oct 6, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Oct 7, 10:45 AM
+Wed, Oct 7, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Oct 8, 10:45 AM
+Thu, Oct 8, 7:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Fri, Oct 9, 5:45 AM
+Fri, Oct 9, 5:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Oct 10</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Oct 10</th><th>Sunday, Oct 11</th><th>Monday, Oct 12</th><th>Tuesday, Oct 13</th><th>Wednesday, Oct 14</th><th>Thursday, Oct 15</th><th>Friday, Oct 16</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Oct 10, 8:30 AM
+Sat, Oct 10, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Oct 11, 8:30 AM
+Sun, Oct 11, 5:30 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Mon, Oct 12, 5:45 AM
+Mon, Oct 12, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Tue, Oct 13, 5:45 AM
+Tue, Oct 13, 5:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Oct 14, 10:45 AM
+Wed, Oct 14, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Oct 15, 10:45 AM
+Thu, Oct 15, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Oct 16, 10:45 AM
+Fri, Oct 16, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Oct 17</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Oct 17</th><th>Sunday, Oct 18</th><th>Monday, Oct 19</th><th>Tuesday, Oct 20</th><th>Wednesday, Oct 21</th><th>Thursday, Oct 22</th><th>Friday, Oct 23</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Oct 17, 8:30 AM
+Sat, Oct 17, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Oct 18, 8:30 AM
+Sun, Oct 18, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Oct 19, 10:45 AM
+Mon, Oct 19, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Oct 20, 10:45 AM
+Tue, Oct 20, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Oct 21, 10:45 AM
+Wed, Oct 21, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Oct 22, 10:45 AM
+Thu, Oct 22, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Oct 23, 10:45 AM
+Fri, Oct 23, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Oct 24</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Oct 24</th><th>Sunday, Oct 25</th><th>Monday, Oct 26</th><th>Tuesday, Oct 27</th><th>Wednesday, Oct 28</th><th>Thursday, Oct 29</th><th>Friday, Oct 30</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Oct 24, 8:30 AM
+Sat, Oct 24, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Oct 25, 8:30 AM
+Sun, Oct 25, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Oct 26, 10:45 AM
+Mon, Oct 26, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Oct 27, 10:45 AM
+Tue, Oct 27, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Oct 28, 10:45 AM
+Wed, Oct 28, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Oct 29, 10:45 AM
+Thu, Oct 29, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Oct 30, 10:45 AM
+Fri, Oct 30, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Oct 31</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Oct 31</th><th>Sunday, Nov 1</th><th>Monday, Nov 2</th><th>Tuesday, Nov 3</th><th>Wednesday, Nov 4</th><th>Thursday, Nov 5</th><th>Friday, Nov 6</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Oct 31, 8:30 AM
+Sat, Oct 31, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Nov 1, 8:30 AM
+Sun, Nov 1, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Nov 2, 10:45 AM
+Mon, Nov 2, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Nov 3, 10:45 AM
+Tue, Nov 3, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Nov 4, 10:45 AM
+Wed, Nov 4, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Nov 5, 10:45 AM
+Thu, Nov 5, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Nov 6, 10:45 AM
+Fri, Nov 6, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Nov 7</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Nov 7</th><th>Sunday, Nov 8</th><th>Monday, Nov 9</th><th>Tuesday, Nov 10</th><th>Wednesday, Nov 11</th><th>Thursday, Nov 12</th><th>Friday, Nov 13</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sat, Nov 7, 8:30 AM
+Sat, Nov 7, 5:30 PM</div></td><td class="shift-cell" style="background-color: #F2DCDB;"><div class="shift-name">OFF</div>
+<div class="shift-times">Sun, Nov 8, 8:30 AM
+Sun, Nov 8, 5:30 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Mon, Nov 9, 10:45 AM
+Mon, Nov 9, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Tue, Nov 10, 10:45 AM
+Tue, Nov 10, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Wed, Nov 11, 10:45 AM
+Wed, Nov 11, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Thu, Nov 12, 10:45 AM
+Thu, Nov 12, 7:00 PM</div></td><td class="shift-cell" style="background-color: #DEEBF7;"><div class="shift-name">3p, 5P, 11P</div>
+<div class="shift-notes">2p-1145p</div>
+<div class="shift-times">Fri, Nov 13, 10:45 AM
+Fri, Nov 13, 7:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Nov 21</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Nov 21</th><th>Sunday, Nov 22</th><th>Monday, Nov 23</th><th>Tuesday, Nov 24</th><th>Wednesday, Nov 25</th><th>Thursday, Nov 26</th><th>Friday, Nov 27</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Mon, Nov 23, 5:45 AM
+Mon, Nov 23, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Tue, Nov 24, 5:45 AM
+Tue, Nov 24, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Wed, Nov 25, 5:45 AM
+Wed, Nov 25, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Thu, Nov 26, 5:45 AM
+Thu, Nov 26, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-times">Fri, Nov 27, 5:45 AM
+Fri, Nov 27, 5:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Dec 19</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Dec 19</th><th>Sunday, Dec 20</th><th>Monday, Dec 21</th><th>Tuesday, Dec 22</th><th>Wednesday, Dec 23</th><th>Thursday, Dec 24</th><th>Friday, Dec 25</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE</div>
+<div class="shift-times">Mon, Dec 21, 5:45 AM
+Mon, Dec 21, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE</div>
+<div class="shift-times">Tue, Dec 22, 5:45 AM
+Tue, Dec 22, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE</div>
+<div class="shift-times">Wed, Dec 23, 5:45 AM
+Wed, Dec 23, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE</div>
+<div class="shift-times">Thu, Dec 24, 5:45 AM
+Thu, Dec 24, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE</div>
+<div class="shift-times">Fri, Dec 25, 5:45 AM
+Fri, Dec 25, 5:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section><section class="week-block"><h2>Week of Saturday, Dec 26</h2><div class="table-wrap"><table><thead><tr><th>Director</th><th>Saturday, Dec 26</th><th>Sunday, Dec 27</th><th>Monday, Dec 28</th><th>Tuesday, Dec 29</th><th>Wednesday, Dec 30</th><th>Thursday, Dec 31</th><th>Friday, Jan 1</th></tr></thead><tbody><tr><th class="user-name">Higa, Paul K. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Fischer, Kathryn D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Johnson, Chris</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Stoneburner, Kurt</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE (ALT TO WEEK BEFORE)</div>
+<div class="shift-times">Mon, Dec 28, 5:45 AM
+Mon, Dec 28, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE (ALT TO WEEK BEFORE)</div>
+<div class="shift-times">Tue, Dec 29, 5:45 AM
+Tue, Dec 29, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE (ALT TO WEEK BEFORE)</div>
+<div class="shift-times">Wed, Dec 30, 5:45 AM
+Wed, Dec 30, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE (ALT TO WEEK BEFORE)</div>
+<div class="shift-times">Thu, Dec 31, 5:45 AM
+Thu, Dec 31, 5:00 PM</div></td><td class="shift-cell" style="background-color: #FFF2CC;"><div class="shift-name">VACATION</div>
+<div class="shift-notes">TENTATIVE (ALT TO WEEK BEFORE)</div>
+<div class="shift-times">Fri, Jan 1, 5:45 AM
+Fri, Jan 1, 5:00 PM</div></td></tr><tr><th class="user-name">McCorkle, Douglas D. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Erickson, Mark A. (KGO-TV)</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr><tr><th class="user-name">Brown, Jennifer</th><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td><td class="shift-cell empty"></td></tr></tbody></table></div></section>
+  <footer>Generated: Thu, Aug 6, 9:19 PM, 2026 PDT</footer>
+</body>
+</html>

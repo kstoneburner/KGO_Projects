@@ -1,0 +1,31 @@
+<capmem>
+<name>
+5 Box - 743</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+CENTER</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+UPPER LEFT</keybus>
+<keybus id="1">
+UPPER RIGHT</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+LOWER LEFT</keybus>
+<keybus id="1">
+LOWER RIGHT</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

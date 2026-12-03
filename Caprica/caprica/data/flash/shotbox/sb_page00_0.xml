@@ -1,0 +1,86 @@
+<shotbox>
+<name>
+XPN</name>
+<ref>
+<bttn id="1">
+1
+</bttn>
+<bttn id="2">
+2
+</bttn>
+<bttn id="3">
+3
+</bttn>
+<bttn id="4">
+4
+</bttn>
+<bttn id="5">
+5
+</bttn>
+<bttn id="6">
+6
+</bttn>
+<bttn id="7">
+521
+</bttn>
+<bttn id="8">
+539
+</bttn>
+<bttn id="9">
+41
+</bttn>
+<bttn id="12">
+37
+</bttn>
+<bttn id="13">
+36
+</bttn>
+<bttn id="14">
+6168
+</bttn>
+<bttn id="15">
+6169
+</bttn>
+<bttn id="16">
+6170
+</bttn>
+<bttn id="17">
+6171
+</bttn>
+<bttn id="19">
+4352
+</bttn>
+<bttn id="20">
+525
+</bttn>
+<bttn id="21">
+6144
+</bttn>
+<bttn id="22">
+6145
+</bttn>
+<bttn id="23">
+6146
+</bttn>
+<bttn id="24">
+6147
+</bttn>
+<bttn id="25">
+6148
+</bttn>
+<bttn id="26">
+6149
+</bttn>
+<bttn id="27">
+554
+</bttn>
+</ref>
+<version>
+525160
+</version>
+<mnem_style>
+<reserved>
+8
+</reserved>
+</mnem_style>
+</shotbox>

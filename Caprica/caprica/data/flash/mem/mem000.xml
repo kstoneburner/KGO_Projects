@@ -1,0 +1,93 @@
+<capmem>
+<name>
+BLACK</name>
+<keyInfo>
+<key id="8">
+<keybusname>
+<keybus id="0">
+VK9 A1:1</keybus>
+</keybusname>
+</key>
+<key id="9">
+<keybusname>
+<keybus id="0">
+VK10 A1:2</keybus>
+</keybusname>
+</key>
+<key id="10">
+<keybusname>
+<keybus id="0">
+VK11 A1:3</keybus>
+</keybusname>
+</key>
+<key id="11">
+<keybusname>
+<keybus id="0">
+VK12 A1:4</keybus>
+</keybusname>
+</key>
+<key id="12">
+<keybusname>
+<keybus id="0">
+VK13 A1:5</keybus>
+</keybusname>
+</key>
+<key id="13">
+<keybusname>
+<keybus id="0">
+VK14 A1:6 Wall</keybus>
+</keybusname>
+</key>
+<key id="14">
+<keybusname>
+<keybus id="0">
+VK15 A1:7</keybus>
+</keybusname>
+</key>
+<key id="15">
+<keybusname>
+<keybus id="0">
+VK16 A1:8</keybus>
+</keybusname>
+</key>
+<key id="16">
+<keybusname>
+<keybus id="0">
+VK17 A2-1</keybus>
+</keybusname>
+</key>
+<key id="17">
+<keybusname>
+<keybus id="0">
+VK18 2-2</keybus>
+</keybusname>
+</key>
+<key id="18">
+<keybusname>
+<keybus id="0">
+VK19 2-3</keybus>
+</keybusname>
+</key>
+<key id="19">
+<keybusname>
+<keybus id="0">
+VK20 2-4</keybus>
+</keybusname>
+</key>
+<key id="20">
+<keybusname>
+<keybus id="0">
+VK21 2-5</keybus>
+</keybusname>
+</key>
+<key id="21">
+<keybusname>
+<keybus id="0">
+VK22 2-6</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

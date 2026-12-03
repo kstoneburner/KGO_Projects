@@ -1,0 +1,182 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0f1115;
+  color: #e8eaed;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #1a1d24;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  color: #b8bcc4;
+  min-height: 2.75rem;
+}
+
+.toolbar input[type="color"] {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #3d4452;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toolbar input[type="range"] {
+  width: 7rem;
+  min-height: 2.25rem;
+}
+
+.toolbar button {
+  padding: 0.55rem 1rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  border: 1px solid #3d4452;
+  border-radius: 6px;
+  background: #252932;
+  color: #e8eaed;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #2f3540;
+}
+
+.toolbar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.toolbar button.is-busy:disabled {
+  cursor: wait;
+}
+
+.toolbar-secondary {
+  border-color: #4a5568;
+}
+
+.stage-wrap {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  line-height: 0;
+  max-width: 100%;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #7a8190;
+}
+
+.rosstalk-status {
+  font-size: 0.8125rem;
+  color: #8bc48a;
+  min-width: 8rem;
+}
+
+.rosstalk-status.is-error {
+  color: #e07a7a;
+}
+
+.ws-status {
+  font-size: 0.8125rem;
+  color: #8bc48a;
+}
+
+.ws-status.is-error {
+  color: #c9a227;
+}
+
+.overlay-readonly {
+  cursor: default;
+  pointer-events: none;
+}
+
+body.display-mode {
+  background: #000;
+}
+
+.display-wrap {
+  padding: 0;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.display-stage {
+  border-radius: 0;
+  box-shadow: none;
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+.display-stage .video,
+.display-stage .overlay {
+  object-fit: contain;
+}

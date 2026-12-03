@@ -1,0 +1,21 @@
+<capmem>
+<name>
+BOX SHUFFLE</name>
+<mebusname>
+<mebus id="0">
+part of</mebus>
+<mebus id="1">
+5box 6box</mebus>
+</mebusname>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+Pull Full</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

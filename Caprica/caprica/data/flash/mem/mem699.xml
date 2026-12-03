@@ -1,0 +1,37 @@
+<capmem>
+<name>
+Monitor Setup</name>
+<mebusname>
+<mebus id="0">
+Monitor Source</mebus>
+</mebusname>
+<keyInfo>
+<key id="6">
+<keybusname>
+<keybus id="0">
+GFX Channel</keybus>
+</keybusname>
+</key>
+<key id="7">
+<keybusname>
+<keybus id="0">
+Camera</keybus>
+</keybusname>
+</key>
+<key id="8">
+<keybusname>
+<keybus id="0">
+INTL</keybus>
+</keybusname>
+</key>
+<key id="9">
+<keybusname>
+<keybus id="0">
+BAM</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+590848
+</version>
+</capmem>

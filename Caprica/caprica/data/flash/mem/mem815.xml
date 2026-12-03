@@ -1,0 +1,21 @@
+<capmem>
+<name>
+1x2 PFull K1</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+Full</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Right</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

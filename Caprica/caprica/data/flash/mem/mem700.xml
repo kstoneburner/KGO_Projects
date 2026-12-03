@@ -1,0 +1,33 @@
+<capmem>
+<name>
+Master XPT</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+SOURCE FULL</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Add Right Box</keybus>
+</keybusname>
+</key>
+<key id="6">
+<keybusname>
+<keybus id="0">
+Monitor1</keybus>
+</keybusname>
+</key>
+<key id="7">
+<keybusname>
+<keybus id="0">
+Monitor2</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

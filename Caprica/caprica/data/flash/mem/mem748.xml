@@ -1,0 +1,33 @@
+<capmem>
+<name>
+6 Box - 748</name>
+<keyInfo>
+<key id="1">
+<keybusname>
+<keybus id="0">
+UPPER LEFT</keybus>
+<keybus id="1">
+UPPER CENTER</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+UPPER RIGHT</keybus>
+<keybus id="1">
+LOWER LEFT</keybus>
+</keybusname>
+</key>
+<key id="3">
+<keybusname>
+<keybus id="0">
+LOWER MIDDLE</keybus>
+<keybus id="1">
+LOWER RIGHT</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

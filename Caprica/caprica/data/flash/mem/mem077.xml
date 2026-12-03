@@ -1,0 +1,27 @@
+<capmem>
+<name>
+Set Aux1-1&amp;1-2</name>
+<keyInfo>
+<key id="7">
+<keybusname>
+<keybus id="0">
+Camera</keybus>
+</keybusname>
+</key>
+<key id="8">
+<keybusname>
+<keybus id="0">
+Aux 1-1: INTL</keybus>
+</keybusname>
+</key>
+<key id="9">
+<keybusname>
+<keybus id="0">
+Aux 1-2: BAM</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+525157
+</version>
+</capmem>

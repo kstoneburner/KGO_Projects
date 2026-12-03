@@ -1,0 +1,9 @@
+# Install VLC separately on the playout PC (python-vlc uses the system LibVLC).
+# https://www.videolan.org/vlc/
+
+python-vlc
+keyboard
+pywin32
+
+# Build standalone exe (see music.py / *.spec):
+# pyinstaller

@@ -1,0 +1,33 @@
+<pmc_list>
+    
+    <!-- Shotbox MODULE -->
+    <pmc>
+        <mod_ver>12578</mod_ver>
+        <link>14</link>
+        <node>0</node>
+        <row>e_PanelRow1</row>
+        <!-- Backwards compatibility concession: older loads stored panelRow as me -->
+        <me>e_ME1</me>
+    </pmc>
+    
+    <!-- Shotbox MODULE -->
+    <pmc>
+        <mod_ver>12578</mod_ver>
+        <link>28</link>
+        <node>0</node>
+        <row>e_PanelRow2</row>
+        <!-- Backwards compatibility concession: older loads stored panelRow as me -->
+        <me>e_ME2</me>
+    </pmc>
+    
+    <!-- Audio Faders 8 MODULE -->
+    <pmc>
+        <mod_ver>16432</mod_ver>
+        <link>42</link>
+        <node>0</node>
+        <row>e_PanelRow1</row>
+        <!-- Backwards compatibility concession: older loads stored panelRow as me -->
+        <me>e_ME1</me>
+    </pmc>
+    
+</pmc_list>

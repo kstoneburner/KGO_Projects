@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telestrate — Display</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body class="display-mode">
+    <main class="stage-wrap display-wrap">
+      <div class="stage display-stage" id="stage">
+        <img
+          id="video"
+          class="video"
+          src="/video_feed"
+          alt="Live video stream"
+        />
+        <canvas id="overlay" class="overlay overlay-readonly"></canvas>
+      </div>
+    </main>
+    <script src="/static/overlay.js?v=3"></script>
+    <script src="/static/program.js?v=3"></script>
+    <script src="/static/session.js?v=3"></script>
+    <script src="/static/display.js?v=3"></script>
+  </body>
+</html>

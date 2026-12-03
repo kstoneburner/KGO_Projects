@@ -3,6 +3,7 @@
 
 #//*** pyinstaller --onefile music.py
 
+import argparse
 import time,sys, threading, socket, binascii, win32gui, os
 import vlc #pip install python-vlc
 import keyboard #pip install keyboard
@@ -122,6 +123,185 @@ if os.path.exists(config_filename):
                     print(clear_screen)
 
 music_file_types = music_file_types + video_file_types
+
+vlc_instance = None
+audio_output_device_id = None
+audio_aout = None
+startup_play_cut = None
+
+
+def _decode_vlc_str(value):
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    return value.decode("utf-8", errors="replace").rstrip("\x00")
+
+
+def _device_id_for_set(device):
+    if device is None:
+        return None
+    if isinstance(device, bytes):
+        return device.rstrip(b"\x00")
+    return device
+
+
+def _collect_audio_devices_from_list(head):
+    devices = []
+    if not head:
+        return devices
+    node = head
+    index = 0
+    while node:
+        contents = node.contents
+        devices.append(
+            (
+                index,
+                _decode_vlc_str(contents.description),
+                _device_id_for_set(contents.device),
+            )
+        )
+        node = contents.next
+        index += 1
+    vlc.libvlc_audio_output_device_list_release(head)
+    return devices
+
+
+def get_vlc_instance():
+    global vlc_instance
+    if vlc_instance is None:
+        if audio_aout:
+            vlc_instance = vlc.Instance("--aout", audio_aout)
+        else:
+            vlc_instance = vlc.Instance()
+    return vlc_instance
+
+
+def apply_audio_output_device(media_player):
+    if not audio_output_device_id or media_player is None:
+        return
+    device = audio_output_device_id
+    if isinstance(device, str):
+        device = device.encode("utf-8")
+    media_player.audio_output_device_set(None, device)
+
+
+def digi_player_play():
+    pc["p"].play()
+    apply_audio_output_device(pc["p"].get_media_player())
+
+
+def gather_audio_output_devices():
+    instance = get_vlc_instance()
+    media_player = instance.media_player_new()
+
+    devices = _collect_audio_devices_from_list(
+        media_player.audio_output_device_enum()
+    )
+    if devices:
+        return devices
+
+    aouts_to_try = []
+    if audio_aout:
+        aouts_to_try.append(audio_aout)
+    elif sys.platform == "win32":
+        aouts_to_try.extend(["wasapi", "mmdevice", "directsound"])
+    else:
+        aouts_to_try.extend(["pulse", "alsa", "jack"])
+
+    for aout in aouts_to_try:
+        devices = _collect_audio_devices_from_list(
+            instance.audio_output_device_list_get(aout)
+        )
+        if devices:
+            return devices
+
+    return []
+
+
+def print_audio_device_list():
+    devices = gather_audio_output_devices()
+    if not devices:
+        print("No audio output devices reported by VLC.")
+        if audio_aout:
+            print(f"Audio output module: {audio_aout}")
+        else:
+            print("Try again with --audio-aout wasapi (Windows) or another VLC aout module.")
+        return
+
+    print(f"{'IDX':<4} {'DESCRIPTION':<50} DEVICE_ID")
+    print("-" * 100)
+    for index, description, device_id in devices:
+        if len(description) > 50:
+            description = description[:47] + "..."
+        print(f"{index:<4} {description:<50} {_decode_vlc_str(device_id)}")
+
+
+def build_arg_parser():
+    parser = argparse.ArgumentParser(
+        description="Digicart TCP music player (VLC)",
+    )
+    parser.add_argument(
+        "--list-audio-devices",
+        action="store_true",
+        help="Print VLC audio output devices and exit",
+    )
+    parser.add_argument(
+        "--audio-device",
+        metavar="DEVICE_ID",
+        help="Audio device ID from --list-audio-devices",
+    )
+    parser.add_argument(
+        "--audio-aout",
+        metavar="MODULE",
+        help="VLC audio output module (e.g. wasapi, mmdevice on Windows)",
+    )
+    parser.add_argument(
+        "--ports",
+        metavar="PORTS",
+        help="Comma-separated TCP listen ports (overrides player.config PORTS)",
+    )
+    parser.add_argument(
+        "--play-cut",
+        metavar="CUT",
+        help="Digicart cut id (e.g. 1_0_0) to play at startup; playlist folders loop continuously",
+    )
+    return parser
+
+
+def configure_cli():
+    global PORTS, audio_output_device_id, audio_aout, startup_play_cut
+
+    args = build_arg_parser().parse_args()
+
+    if args.audio_aout:
+        audio_aout = args.audio_aout
+
+    if args.list_audio_devices:
+        print_audio_device_list()
+        sys.exit(0)
+
+    if args.audio_device:
+        audio_output_device_id = args.audio_device
+
+    if args.ports:
+        PORTS = []
+        for part in args.ports.split(","):
+            part = part.strip()
+            if not part:
+                continue
+            try:
+                PORTS.append(int(part))
+            except ValueError:
+                print(f"Ignoring invalid port: {part}")
+
+    if args.play_cut:
+        startup_play_cut = args.play_cut.strip()
+
+    return args
+
+
+configure_cli()
 
 def listen_for_digi(input_port):   
     soc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -563,7 +743,7 @@ def do_action(input_action,input_cut=None):
     if input_action == "play":
         pc["playing"] = True
         while pc["p"].is_playing() == False:
-            pc["p"].play()
+            digi_player_play()
 
             time.sleep(.01)
             return
@@ -592,7 +772,7 @@ def do_action(input_action,input_cut=None):
         if pc["playing"]:
             
             print("start playing")
-            pc["p"].play()
+            digi_player_play()
 
 
 
@@ -644,7 +824,7 @@ def do_action(input_action,input_cut=None):
             do_action("load_track",track)
             
             #//*** Play Song
-            pc["p"].play()
+            digi_player_play()
 
             
             #//*** Ensure the player is playing before moving on 
@@ -686,9 +866,8 @@ def do_action(input_action,input_cut=None):
 
 
 
-        # creating Instance class object
-        player = vlc.Instance()
-          
+        player = get_vlc_instance()
+
         # creating a media list object
         media_list = vlc.MediaList()
           
@@ -710,7 +889,8 @@ def do_action(input_action,input_cut=None):
             pc["p"].set_playback_mode(1)
         else:
             pc["p"].set_playback_mode(0)
-        
+
+        apply_audio_output_device(mp)
 
     if input_action == "next_track" or input_action == "prev_track":
 
@@ -754,7 +934,7 @@ def do_action(input_action,input_cut=None):
         #//**** Load and Play the Track
         if pc["playing"]:
 
-            pc["p"].play()
+            digi_player_play()
 
             #//*** Wait till player indicates playing. Helps with timing
             while not pc["p"].is_playing():
@@ -929,7 +1109,7 @@ def do_action(input_action,input_cut=None):
 
                 #//*** Play Music Cut
                 while pc["p"].is_playing()==False:
-                    pc["p"].play()
+                    digi_player_play()
                     time.sleep(.1)
 
                 pc["playing"] = True
@@ -1068,57 +1248,57 @@ def do_action(input_action,input_cut=None):
 #//*************************
 
 
-print("Scan")
-do_action("scan")
-print("INIT")
-do_action("init")
+def main():
+    print("Scan")
+    do_action("scan")
+    print("INIT")
+    do_action("init")
+
+    if startup_play_cut:
+        if startup_play_cut not in pc["cut"]:
+            available = ", ".join(sorted(pc["cut"].keys()))
+            print(f"Cut not found: {startup_play_cut}")
+            if available:
+                print(f"Available cuts: {available}")
+            else:
+                print("No cuts were loaded from the music folder.")
+            sys.exit(1)
+        print(f"AUTOPLAY cut {startup_play_cut}")
+        do_action("DIGI_PLAY", startup_play_cut)
+
+    keeb = threading.Thread(target=capture_keystroke_threaded)
+    keeb.daemon = True
+    keeb.start()
+
+    for port in PORTS:
+        listener = threading.Thread(target=listen_for_digi, args=[port])
+        listener.daemon = True
+        listener.start()
+        time.sleep(.5)
+
+    while True:
+        time.sleep(.01)
+
+        if len(action_queue) > 0:
+            element = action_queue.pop(0)
+
+            if element["action"] == "DIGI_PLAY":
+                do_action(element["action"], element["cut"])
+            else:
+                do_action(element["action"])
+
+        if pc["action"] != None:
+            do_action(pc["action"])
+            pc["action"] = None
+
+        if pc["playing"]:
+            if not pc["p"].is_playing():
+                do_action("next_song")
+
+        if pc["quit"]:
+            print("QUITTING")
+            sys.exit()
 
 
-
-keeb = threading.Thread(target = capture_keystroke_threaded)
-keeb.daemon = True
-keeb.start()
-
-#//*** Build a listener for each port in PORTS
-for port in PORTS:
-    listener = threading.Thread(target = listen_for_digi, args=[port])
-    listener.daemon = True
-    listener.start()
-    time.sleep(.5)
-
-#if clear_screen:
-#    os.system('cls')
-
-while True:
-    time.sleep(.01)
-
-    if len(action_queue) > 0:
-        element = action_queue.pop(0)
-
-        if element['action'] == 'DIGI_PLAY':
-            do_action(element['action'],element['cut'])
-        else:
-            do_action(element['action'])
-        #time.sleep(1)
-        
-
-
-    #//*** Check current Action
-    if pc["action"] != None:
-        do_action(pc["action"])
-        pc["action"] = None
-
-    #"""
-    #//*** Advance Playlist if actually playing
-    if pc["playing"]:
-        if not pc["p"].is_playing():
-            do_action("next_song")            
-
-
-            
-            #break
-    #"""
-    if pc["quit"]:
-        print("QUITTING")
-        sys.exit()
- 
+if __name__ == "__main__":
+    main()

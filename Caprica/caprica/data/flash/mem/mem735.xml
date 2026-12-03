@@ -1,0 +1,27 @@
+<capmem>
+<name>
+TB 2x1x1 - 735</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+LEFT</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+UPPER RIGHT</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+LOWER RIGHT</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

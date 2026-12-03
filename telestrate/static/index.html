@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Telestrate</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <h1>Telestrate</h1>
+      <div class="toolbar-actions">
+        <label class="color-label">
+          Color
+          <input type="color" id="strokeColor" value="#ff0000" />
+        </label>
+        <label class="size-label">
+          Size
+          <input type="range" id="strokeSize" min="2" max="24" value="4" />
+        </label>
+        <button type="button" id="livePauseBtn">Pause Live</button>
+        <button type="button" id="replayBtn" class="toolbar-secondary" hidden>Play</button>
+        <!-- RossTalk transport UI hidden: ask product/ops if Play/Pause is still needed (see app.py, session rosstalk_transport). -->
+        <button type="button" id="playPauseBtn" hidden>Play</button>
+        <button type="button" id="undoBtn">Undo</button>
+        <button type="button" id="clearBtn">Clear drawing</button>
+        <span id="wsStatus" class="ws-status" aria-live="polite">Connecting…</span>
+        <span id="rosstalkStatus" class="rosstalk-status" aria-live="polite"></span>
+      </div>
+    </header>
+    <main class="stage-wrap">
+      <div class="stage" id="stage">
+        <img
+          id="video"
+          class="video"
+          src="/video_feed"
+          alt="Live video stream"
+        />
+        <canvas id="overlay" class="overlay"></canvas>
+      </div>
+      <p class="hint">Click and drag on the video to draw.</p>
+    </main>
+    <script src="/static/overlay.js"></script>
+    <script src="/static/program.js"></script>
+    <script src="/static/session.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

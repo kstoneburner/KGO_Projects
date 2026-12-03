@@ -1,0 +1,25 @@
+<capmem>
+<name>
+4 BOX - 739</name>
+<keyInfo>
+<key id="1">
+<keybusname>
+<keybus id="0">
+UPPER LEFT</keybus>
+<keybus id="1">
+UPPER RIGHT</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+LOWER LEFT</keybus>
+<keybus id="1">
+LOWER RIGHT</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

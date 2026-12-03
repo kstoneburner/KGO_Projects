@@ -1,0 +1,33 @@
+<capmem>
+<name>
+6BX PFULL LL</name>
+<keyInfo>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Upper Left</keybus>
+<keybus id="1">
+Upper Mid</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+Upper Right</keybus>
+<keybus id="1">
+Full</keybus>
+</keybusname>
+</key>
+<key id="3">
+<keybusname>
+<keybus id="0">
+Lower Mid</keybus>
+<keybus id="1">
+Lower Right</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

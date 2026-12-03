@@ -1,0 +1,33 @@
+<capmem>
+<name>
+Quad</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+Upper Left</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Upper Right</keybus>
+</keybusname>
+</key>
+<key id="2">
+<keybusname>
+<keybus id="0">
+Lower Left</keybus>
+</keybusname>
+</key>
+<key id="3">
+<keybusname>
+<keybus id="0">
+Lower Right</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+525157
+</version>
+</capmem>

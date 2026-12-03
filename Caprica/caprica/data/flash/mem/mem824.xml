@@ -1,0 +1,21 @@
+<capmem>
+<name>
+OFFSETBPFullK2</name>
+<keyInfo>
+<key id="0">
+<keybusname>
+<keybus id="0">
+Left</keybus>
+</keybusname>
+</key>
+<key id="1">
+<keybusname>
+<keybus id="0">
+Full</keybus>
+</keybusname>
+</key>
+</keyInfo>
+<version>
+594177
+</version>
+</capmem>

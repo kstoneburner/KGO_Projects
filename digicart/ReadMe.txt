@@ -12,6 +12,24 @@ Example:
 PORTS = 8000
 PORTS = 8001,8002
 
+For independent playout on multiple Dante (or other) outputs on one PC, run separate player processes. Give each process its own listen port and its own --audio-device (see Command Line below).
+
+
+#//*** Command Line (audio output)
+List playback devices (shows INDEX, friendly name, and DEVICE_ID):
+  music.exe --list-audio-devices
+  music.exe --list-audio-devices --audio-aout wasapi
+
+Play to a specific device (use DEVICE_ID from the list):
+  music.exe --audio-device "{device-id-from-list}" --audio-aout wasapi
+
+Override listen ports without editing player.config:
+  music.exe --ports 8001 --audio-device "{device-id}" --audio-aout wasapi
+
+Example: two instances on one machine for two Dante channels:
+  music.exe --ports 8001 --audio-device "{id-for-channel-1}" --audio-aout wasapi
+  music.exe --ports 8002 --audio-device "{id-for-channel-2}" --audio-aout wasapi
+
 
 #//*** Music Folder Path
 The Music path defaults to a Music subfolder. This can be changed, but recommend leaving it as is.
